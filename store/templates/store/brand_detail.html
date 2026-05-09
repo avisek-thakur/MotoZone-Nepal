@@ -1,0 +1,236 @@
+{% extends 'store/base.html' %}
+{% block title %}{{ brand.label }} Parts — MotoZone Nepal{% endblock %}
+
+{% block content %}
+
+<!-- Brand Hero -->
+<div style="background:linear-gradient(135deg,{{ brand.color }}15 0%,#fff 100%);
+            border-bottom:1px solid #eee;padding:40px 0">
+  <div class="container">
+    <div class="d-flex align-items-center gap-4 flex-wrap">
+      <img src="/media/moto/{{ brand.logo }}"
+           style="height:80px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.1))"
+           alt="{{ brand.label }}"
+           onerror="this.style.display='none'">
+      <div>
+        <div style="font-size:12px;color:#aaa;text-transform:uppercase;
+                    letter-spacing:2px;margin-bottom:4px">
+          Shop by Brand
+        </div>
+        <h1 style="font-size:2rem;font-weight:900;color:#111;margin-bottom:6px">
+          {{ brand.label }}
+          <span style="color:var(--red)">Parts & Accessories</span>
+        </h1>
+        <p style="color:#666;font-size:14px;margin-bottom:0">
+          {{ brand.desc }} — {{ images|length }} parts available
+        </p>
+      </div>
+      <div class="ms-auto d-none d-md-block">
+        <a href="{% url 'product_list' %}?q={{ brand.label }}"
+           class="btn text-white fw-bold px-4 py-2"
+           style="background:var(--red);border-radius:4px">
+          <i class="bi bi-search me-2"></i>Search All {{ brand.label }} Products
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Other Brands Quick Nav -->
+<div style="background:#f9f9f9;border-bottom:1px solid #eee;padding:10px 0;overflow-x:auto">
+  <div class="container">
+    <div class="d-flex gap-2 flex-nowrap overflow-auto" style="scrollbar-width:none">
+      {% for b in all_brands %}
+      <a href="{% url 'brand_detail' b.label|lower|cut:' ' %}"
+         class="d-flex align-items-center gap-2 px-3 py-1 rounded"
+         style="background:{% if b.label == brand.label %}var(--red){% else %}white{% endif %};
+                color:{% if b.label == brand.label %}white{% else %}#333{% endif %};
+                border:1px solid {% if b.label == brand.label %}var(--red){% else %}#ddd{% endif %};
+                text-decoration:none;white-space:nowrap;font-size:13px;font-weight:600;
+                transition:all 0.2s;flex-shrink:0">
+        <img src="/media/moto/{{ b.logo }}" height="20"
+             style="object-fit:contain" alt="{{ b.label }}"
+             onerror="this.style.display='none'">
+        {{ b.label }}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="container" style="padding-top:32px;padding-bottom:48px">
+
+  <!-- Parts Image Gallery -->
+  {% if images %}
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h2 class="sec-title">{{ brand.label }} Parts Catalog</h2>
+    <span style="font-size:13px;color:#aaa">{{ images|length }} items</span>
+  </div>
+  <div class="section-divider"></div>
+
+  <div class="row g-3 mb-5">
+    {% for img in images %}
+    <div class="col-6 col-sm-4 col-md-3">
+      <div class="prod-card h-100"
+           style="cursor:pointer"
+           onclick="openImageModal('{{ img.url }}','{{ img.name|escapejs }}')">
+        <div style="position:relative">
+          <img src="{{ img.url }}" alt="{{ img.name }}"
+               style="height:180px;object-fit:cover;width:100%"
+               onerror="this.parentElement.innerHTML='<div class=\'prod-img-placeholder\'><i class=\'bi bi-gear\'></i></div>'">
+          <div style="position:absolute;top:0;left:0;right:0;bottom:0;
+                      background:rgba(0,0,0,0);display:flex;align-items:center;
+                      justify-content:center;transition:background 0.25s"
+               class="img-overlay">
+            <i class="bi bi-zoom-in text-white"
+               style="font-size:2rem;opacity:0;transition:opacity 0.25s"
+               class="zoom-icon"></i>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name" style="color:#222;font-size:12px;
+               -webkit-line-clamp:2">
+            {{ img.name }}
+          </div>
+          <div class="d-flex gap-2 mt-2">
+            <a href="{% url 'product_list' %}?q={{ brand.label }}"
+               class="btn-add" style="font-size:11px;padding:5px 10px">
+              <i class="bi bi-search me-1"></i> Find in Shop
+            </a>
+            <a href="https://wa.me/9779800000000?text=Hello!%20I%20need%20{{ img.name|urlencode }}%20for%20my%20{{ brand.label }}"
+               target="_blank"
+               style="background:#25D366;color:white;border-radius:4px;
+                      padding:5px 10px;font-size:11px;text-decoration:none;
+                      font-weight:600;display:inline-flex;align-items:center;gap:4px">
+              <i class="bi bi-whatsapp"></i> Order
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Related DB Products -->
+  {% if db_products %}
+  <h2 class="sec-title mb-2">Available {{ brand.label }} Products</h2>
+  <div class="section-divider"></div>
+  <div class="row g-3 mb-5">
+    {% for product in db_products %}
+    <div class="col-6 col-md-3">
+      <div class="prod-card h-100">
+        <div style="position:relative">
+          {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+          {% else %}
+            <div class="prod-img-placeholder"><i class="bi bi-gear"></i></div>
+          {% endif %}
+          {% if user.is_authenticated %}
+          <a href="{% url 'add_to_cart' product.id %}" class="quick-add-overlay"
+             onclick="showToast('Added to cart!','🛒')">
+            <i class="bi bi-cart-plus me-1"></i> Add to Cart
+          </a>
+          {% endif %}
+        </div>
+        <div class="prod-body">
+          <a href="{% url 'product_detail' product.slug %}" class="prod-name">
+            {{ product.name }}
+          </a>
+          <div class="d-flex align-items-center justify-content-between mt-2">
+            <span class="prod-price">Rs. {{ product.price }}</span>
+            <a href="{% url 'product_detail' product.slug %}"
+               style="font-size:11px;color:#888;text-decoration:none">
+              Details →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- CTA -->
+  <div class="text-center py-4 rounded"
+       style="background:linear-gradient(135deg,{{ brand.color }}15,#fff);
+              border:1px solid {{ brand.color }}30">
+    <div style="font-size:2.5rem;margin-bottom:12px">🏍️</div>
+    <h5 class="fw-bold mb-2">
+      Can't find the {{ brand.label }} part you need?
+    </h5>
+    <p class="text-muted mb-3" style="font-size:14px">
+      Chat with us on WhatsApp and we'll help you find the right part!
+    </p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a href="https://wa.me/9779800000000?text=Hello!%20I%20need%20help%20finding%20{{ brand.label }}%20parts."
+         target="_blank"
+         class="btn text-white fw-bold px-4 py-2"
+         style="background:#25D366;border-radius:4px">
+        <i class="bi bi-whatsapp me-2"></i>Chat on WhatsApp
+      </a>
+      <a href="{% url 'product_list' %}"
+         class="btn fw-bold px-4 py-2"
+         style="border:2px solid var(--red);color:var(--red);border-radius:4px">
+        <i class="bi bi-grid me-2"></i>Browse All Products
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<!-- Image Zoom Modal -->
+<div class="modal fade" id="imageZoomModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content" style="border-radius:10px;overflow:hidden">
+      <div class="modal-header border-0 pb-0">
+        <h6 class="fw-bold mb-0" id="zoomModalTitle"></h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center p-3">
+        <img id="zoomModalImg" src="" alt=""
+             style="max-width:100%;max-height:70vh;object-fit:contain;border-radius:8px">
+        <div class="d-flex gap-2 justify-content-center mt-3">
+          <a href="{% url 'product_list' %}"
+             class="btn text-white fw-bold"
+             style="background:var(--red);border-radius:4px">
+            <i class="bi bi-search me-1"></i> Find in Shop
+          </a>
+          <a id="zoomWhatsApp" href="#" target="_blank"
+             class="btn text-white fw-bold"
+             style="background:#25D366;border-radius:4px">
+            <i class="bi bi-whatsapp me-1"></i> Order via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  function openImageModal(url, name) {
+    document.getElementById('zoomModalImg').src = url;
+    document.getElementById('zoomModalTitle').textContent = name;
+    document.getElementById('zoomWhatsApp').href =
+      `https://wa.me/9779800000000?text=Hello!%20I%20need%20${encodeURIComponent(name)}%20for%20my%20{{ brand.label }}`;
+    new bootstrap.Modal(document.getElementById('imageZoomModal')).show();
+  }
+
+  // Image hover overlay effect
+  document.querySelectorAll('.prod-card').forEach(card => {
+    const overlay = card.querySelector('.img-overlay');
+    const icon    = card.querySelector('.zoom-icon');
+    if (!overlay || !icon) return;
+    card.addEventListener('mouseenter', () => {
+      overlay.style.background = 'rgba(0,0,0,0.35)';
+      icon.style.opacity = '1';
+    });
+    card.addEventListener('mouseleave', () => {
+      overlay.style.background = 'rgba(0,0,0,0)';
+      icon.style.opacity = '0';
+    });
+  });
+</script>
+{% endblock %}

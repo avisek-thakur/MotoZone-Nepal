@@ -1,0 +1,149 @@
+{% extends 'store/base.html' %}
+{% block title %}MIS Reports — MotoZone{% endblock %}
+
+{% block content %}
+<div class="row g-0">
+  <div class="col-md-2 sidebar rounded-start p-3 me-3" style="min-height:80vh">
+    <h6 class="text-warning mb-4 fw-bold"><i class="bi bi-speedometer2"></i> MIS Panel</h6>
+    <ul class="nav flex-column gap-2">
+      <li><a href="{% url 'dashboard' %}" class="nav-link px-3 py-2 rounded"><i class="bi bi-house"></i> Overview</a></li>
+      <li><a href="{% url 'dashboard_orders' %}" class="nav-link px-3 py-2 rounded"><i class="bi bi-bag"></i> Orders</a></li>
+      <li><a href="{% url 'dashboard_inventory' %}" class="nav-link px-3 py-2 rounded"><i class="bi bi-box-seam"></i> Inventory</a></li>
+      <li><a href="{% url 'dashboard_reports' %}" class="nav-link px-3 py-2 rounded fw-bold text-white" style="background:#0d6efd"><i class="bi bi-bar-chart-line"></i> Reports</a></li>
+      <li class="mt-3"><a href="{% url 'home' %}" class="nav-link px-3 py-2 rounded"><i class="bi bi-shop"></i> Back to Store</a></li>
+    </ul>
+  </div>
+
+  <div class="col-md-9">
+    <h4 class="fw-bold mb-4">
+      <i class="bi bi-bar-chart-line text-warning"></i> MIS Reports & Analytics
+    </h4>
+
+    <div class="row g-4">
+      <!-- Daily Revenue Chart -->
+      <div class="col-md-8">
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-dark text-white fw-bold">
+            <i class="bi bi-graph-up-arrow"></i> Revenue — Last 7 Days
+          </div>
+          <div class="card-body">
+            <canvas id="revenueChart" height="120"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders by Status Donut -->
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-dark text-white fw-bold">
+            <i class="bi bi-pie-chart"></i> Orders by Status
+          </div>
+          <div class="card-body">
+            <canvas id="statusChart" height="200"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sales by Category -->
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-dark text-white fw-bold">
+            <i class="bi bi-bar-chart"></i> Revenue by Category
+          </div>
+          <div class="card-body">
+            <canvas id="categoryChart" height="200"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Products Table -->
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-dark text-white fw-bold">
+            <i class="bi bi-trophy"></i> Top 5 Best Selling Products
+          </div>
+          <div class="card-body p-0">
+            <table class="table mb-0">
+              <thead class="table-light">
+                <tr><th>#</th><th>Product</th><th>Units Sold</th></tr>
+              </thead>
+              <tbody>
+                {% for p in top_products %}
+                <tr>
+                  <td>{{ forloop.counter }}</td>
+                  <td>{{ p.product__name }}</td>
+                  <td>
+                    <span class="badge bg-warning text-dark fs-6">
+                      {{ p.sold }} units
+                    </span>
+                  </td>
+                </tr>
+                {% empty %}
+                <tr>
+                  <td colspan="3" class="text-center text-muted py-3">
+                    No sales data yet. Place some orders first!
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // Daily Revenue Line Chart
+  new Chart(document.getElementById('revenueChart'), {
+    type: 'line',
+    data: {
+      labels: [{% for d in daily_revenue %}'{{ d.day }}',{% endfor %}],
+      datasets: [{
+        label: 'Revenue (Rs.)',
+        data: [{% for d in daily_revenue %}{{ d.revenue }},{% endfor %}],
+        borderColor: '#ffc107',
+        backgroundColor: 'rgba(255,193,7,0.15)',
+        fill: true,
+        tension: 0.4,
+        pointBackgroundColor: '#ffc107',
+        pointRadius: 5,
+      }]
+    },
+    options: { plugins: { legend: { display: false } } }
+  });
+
+  // Orders by Status Doughnut
+  new Chart(document.getElementById('statusChart'), {
+    type: 'doughnut',
+    data: {
+      labels: [{% for s in orders_by_status %}'{{ s.status|capfirst }}',{% endfor %}],
+      datasets: [{
+        data: [{% for s in orders_by_status %}{{ s.count }},{% endfor %}],
+        backgroundColor: ['#ffc107','#0dcaf0','#0d6efd','#198754','#dc3545'],
+      }]
+    },
+    options: { plugins: { legend: { position: 'bottom' } } }
+  });
+
+  // Revenue by Category Bar Chart
+  new Chart(document.getElementById('categoryChart'), {
+    type: 'bar',
+    data: {
+      labels: [{% for s in sales_by_category %}'{{ s.product__category__name }}',{% endfor %}],
+      datasets: [{
+        label: 'Revenue (Rs.)',
+        data: [{% for s in sales_by_category %}{{ s.total }},{% endfor %}],
+        backgroundColor: ['#ffc107','#0d6efd','#198754','#dc3545'],
+        borderRadius: 6,
+      }]
+    },
+    options: { plugins: { legend: { display: false } } }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends 'store/base.html' %}
+{% block title %}Checkout — MotoZone{% endblock %}
+
+{% block content %}
+<h3 class="fw-bold mb-4"><i class="bi bi-bag-check"></i> Checkout</h3>
+<div class="row">
+  <div class="col-md-7">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-dark text-white fw-bold">Shipping & Payment</div>
+      <div class="card-body p-4">
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label fw-bold">Full Shipping Address</label>
+            <textarea name="address" class="form-control" rows="3"
+                      placeholder="Street, City, District" required></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold">Phone Number</label>
+            <input type="text" name="phone" class="form-control"
+                   placeholder="98XXXXXXXX" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold">Payment Method</label>
+            <select name="payment_method" class="form-select" required id="paymentSelect">
+              <option value="cod">💵 Cash on Delivery</option>
+              <option value="khalti">💜 Khalti</option>
+              <option value="esewa">📱 eSewa</option>
+              <option value="bank">🏦 Bank Transfer</option>
+            </select>
+
+            <!-- Khalti info box -->
+            <div id="khaltiInfo" class="alert alert-purple border-0 mt-2 d-none"
+                 style="background:#f0e6ff;border-left:4px solid #5C2D91 !important">
+              <div class="d-flex align-items-center gap-2">
+                <img src="https://web.khalti.com/static/img/logo1.png"
+                     height="24" alt="Khalti">
+                <span class="fw-bold" style="color:#5C2D91">Khalti Digital Wallet</span>
+              </div>
+              <small class="text-muted d-block mt-1">
+                You will be redirected to Khalti to complete payment securely.
+                <br>Test PIN: <strong>1111</strong>
+              </small>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold">Order Note (optional)</label>
+            <input type="text" name="note" class="form-control"
+                   placeholder="Any special instructions?">
+          </div>
+          <button type="submit" class="btn btn-warning w-100 py-2 fw-bold fs-5">
+            <i class="bi bi-check-circle"></i> Place Order
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-dark text-white fw-bold">Your Order</div>
+      <div class="card-body">
+        {% for item in cart.items.all %}
+        <div class="d-flex justify-content-between mb-2">
+          <span>{{ item.product.name }} <span class="badge bg-secondary">×{{ item.quantity }}</span></span>
+          <span class="fw-bold">Rs. {{ item.get_subtotal }}</span>
+        </div>
+        {% endfor %}
+        <hr>
+        <div class="d-flex justify-content-between fw-bold fs-5">
+          <span>Total:</span>
+          <span class="text-warning">Rs. {{ cart.get_total }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% block scripts %}
+<script>
+  // Show/hide Khalti info box when payment method changes
+  const select     = document.getElementById('paymentSelect');
+  const khaltiInfo = document.getElementById('khaltiInfo');
+
+  select.addEventListener('change', function() {
+    if (this.value === 'khalti') {
+      khaltiInfo.classList.remove('d-none');
+    } else {
+      khaltiInfo.classList.add('d-none');
+    }
+  });
+</script>
+{% endblock %}
+{% endblock %}

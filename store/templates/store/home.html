@@ -1,0 +1,635 @@
+{% extends 'store/base.html' %}
+{% block title %}MotoZone Nepal — Motorbike Parts & Accessories{% endblock %}
+
+{% block content %}
+
+<!-- ── HERO SLIDER ────────────────────────────────────────────────────────── -->
+<div id="heroSlider" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4500">
+  <div class="carousel-indicators" style="bottom:16px">
+    <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="0"
+            class="active" style="width:10px;height:10px;border-radius:50%;background:var(--red)">
+    </button>
+    <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="1"
+            style="width:10px;height:10px;border-radius:50%;background:#ccc">
+    </button>
+    <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="2"
+            style="width:10px;height:10px;border-radius:50%;background:#ccc">
+    </button>
+  </div>
+  <div class="carousel-inner">
+
+    <div class="carousel-item active">
+      <div style="background:linear-gradient(120deg,#fff 50%,#fff5f5 100%);
+                  min-height:360px;display:flex;align-items:center;
+                  border-bottom:1px solid #eee">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-md-6 py-4">
+              <p style="color:var(--red);font-weight:700;font-size:12px;
+                        text-transform:uppercase;letter-spacing:2px;margin-bottom:10px">
+                🏍️ Nepal's Leading Motorcycle Parts Store
+              </p>
+              <h1 style="font-size:2.6rem;font-weight:900;color:#111;
+                          line-height:1.15;margin-bottom:20px">
+                MotoZone<br>
+                <span style="color:var(--red)">Now in Nepal</span>
+              </h1>
+              <p style="color:#666;font-size:14px;margin-bottom:24px">
+                Genuine parts. Best prices. Free delivery on orders above Rs. 2000.
+              </p>
+              <div class="d-flex gap-3 flex-wrap">
+                <a href="{% url 'product_list' %}"
+                   class="btn text-white fw-bold px-5 py-2"
+                   style="background:var(--red);border-radius:4px">
+                  Shop Now
+                </a>
+                <a href="#section-brands"
+                   class="btn fw-bold px-4 py-2"
+                   style="border:2px solid var(--red);color:var(--red);border-radius:4px">
+                  Shop by Bike
+                </a>
+              </div>
+            </div>
+            <div class="col-md-6 text-center d-none d-md-block py-4">
+              <div style="font-size:9rem;line-height:1;filter:drop-shadow(0 8px 20px rgba(0,0,0,0.1))">
+                🏍️
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <div style="background:linear-gradient(120deg,#fff 50%,#fff0f0 100%);
+                  min-height:360px;display:flex;align-items:center;
+                  border-bottom:1px solid #eee">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-md-6 py-4">
+              <p style="color:var(--red);font-weight:700;font-size:12px;
+                        text-transform:uppercase;letter-spacing:2px;margin-bottom:10px">
+                ⚡ Flash Sale — Up to 30% OFF
+              </p>
+              <h1 style="font-size:2.6rem;font-weight:900;color:#111;
+                          line-height:1.15;margin-bottom:20px">
+                Helmets &amp;<br>
+                <span style="color:var(--red)">Riding Gear</span>
+              </h1>
+              <p style="color:#666;font-size:14px;margin-bottom:24px">
+                Use code <strong style="color:var(--red)">MOTO10</strong>
+                for extra 10% off today!
+              </p>
+              <a href="{% url 'product_list' %}"
+                 class="btn text-white fw-bold px-5 py-2"
+                 style="background:var(--red);border-radius:4px">
+                Grab Deals
+              </a>
+            </div>
+            <div class="col-md-6 text-center d-none d-md-block py-4">
+              <div style="font-size:9rem;line-height:1">🪖</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <div style="background:linear-gradient(120deg,#fff 50%,#f0f4ff 100%);
+                  min-height:360px;display:flex;align-items:center;
+                  border-bottom:1px solid #eee">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-md-6 py-4">
+              <p style="color:var(--red);font-weight:700;font-size:12px;
+                        text-transform:uppercase;letter-spacing:2px;margin-bottom:10px">
+                💜 Secure Digital Payment
+              </p>
+              <h1 style="font-size:2.6rem;font-weight:900;color:#111;
+                          line-height:1.15;margin-bottom:20px">
+                Pay with<br>
+                <span style="color:var(--red)">Khalti &amp; eSewa</span>
+              </h1>
+              <p style="color:#666;font-size:14px;margin-bottom:24px">
+                Fast, secure digital payments. Cash on delivery also available!
+              </p>
+              <a href="{% url 'register' %}"
+                 class="btn text-white fw-bold px-5 py-2"
+                 style="background:var(--red);border-radius:4px">
+                Join Free Today
+              </a>
+            </div>
+            <div class="col-md-6 text-center d-none d-md-block py-4">
+              <div style="font-size:9rem;line-height:1">💳</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <button class="carousel-control-prev" type="button"
+          data-bs-target="#heroSlider" data-bs-slide="prev">
+    <div style="background:rgba(0,0,0,0.12);width:40px;height:40px;border-radius:50%;
+                display:flex;align-items:center;justify-content:center">
+      <span class="carousel-control-prev-icon" style="width:14px;height:14px"></span>
+    </div>
+  </button>
+  <button class="carousel-control-next" type="button"
+          data-bs-target="#heroSlider" data-bs-slide="next">
+    <div style="background:rgba(0,0,0,0.12);width:40px;height:40px;border-radius:50%;
+                display:flex;align-items:center;justify-content:center">
+      <span class="carousel-control-next-icon" style="width:14px;height:14px"></span>
+    </div>
+  </button>
+</div>
+
+<!-- ── FEATURE STRIP ──────────────────────────────────────────────────────── -->
+<div style="background:#f9f9f9;border-bottom:1px solid var(--border);padding:12px 0">
+  <div class="container">
+    <div class="row g-2 text-center">
+      <div class="col-6 col-md-3" style="font-size:13px;font-weight:600;color:#444">
+        <i class="bi bi-truck me-1" style="color:var(--red)"></i> Free Delivery Rs.2000+
+      </div>
+      <div class="col-6 col-md-3" style="font-size:13px;font-weight:600;color:#444">
+        <i class="bi bi-shield-check me-1" style="color:var(--red)"></i> 100% Genuine Products
+      </div>
+      <div class="col-6 col-md-3" style="font-size:13px;font-weight:600;color:#444">
+        <i class="bi bi-arrow-repeat me-1" style="color:var(--red)"></i> 7-Day Easy Returns
+      </div>
+      <div class="col-6 col-md-3" style="font-size:13px;font-weight:600;color:#444">
+        <i class="bi bi-headset me-1" style="color:var(--red)"></i> 24/7 Customer Support
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container" style="padding-top:36px;padding-bottom:40px">
+
+  <!-- ── SHOP BY MOTORBIKE ─────────────────────────────────────────────────── -->
+  <section id="section-brands" style="margin-bottom:48px">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h2 class="sec-title">Shop by MotorBike</h2>
+      <a href="{% url 'product_list' %}" class="view-all-link">View All</a>
+    </div>
+    <div class="section-divider"></div>
+    <div class="row g-3">
+      <div class="col-4 col-sm-3 col-md-2">
+        <a href="{% url 'brand_detail' 'bajaj' %}" class="bike-card">
+          <img src="/media/moto/BAJAJ.jpeg" alt="Bajaj"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div style="display:none;font-size:2.5rem;margin-bottom:6px">🏍️</div>
+          <span>Bajaj</span>
+        </a>
+      </div>
+      <div class="col-4 col-sm-3 col-md-2">
+        <a href="{% url 'brand_detail' 'hero' %}" class="bike-card">
+          <img src="/media/moto/HERO.png" alt="Hero"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div style="display:none;font-size:2.5rem;margin-bottom:6px">🏍️</div>
+          <span>Hero</span>
+        </a>
+      </div>
+      <div class="col-4 col-sm-3 col-md-2">
+        <a href="{% url 'brand_detail' 'honda' %}" class="bike-card">
+          <img src="/media/moto/HONDA.png" alt="Honda"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div style="display:none;font-size:2.5rem;margin-bottom:6px">🏍️</div>
+          <span>Honda</span>
+        </a>
+      </div>
+      <div class="col-4 col-sm-3 col-md-2">
+        <a href="{% url 'brand_detail' 'ktm' %}" class="bike-card">
+          <img src="/media/moto/KTM.jpeg" alt="KTM"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div style="display:none;font-size:2.5rem;margin-bottom:6px">🏍️</div>
+          <span>KTM</span>
+        </a>
+      </div>
+      <div class="col-4 col-sm-3 col-md-2">
+        <a href="{% url 'brand_detail' 'royalenfield' %}" class="bike-card">
+          <img src="/media/moto/RoyalEnfield.png" alt="Royal Enfield"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div style="display:none;font-size:2.5rem;margin-bottom:6px">🏍️</div>
+          <span>Royal Enfield</span>
+        </a>
+      </div>
+      <div class="col-4 col-sm-3 col-md-2">
+        <a href="{% url 'brand_detail' 'suzuki' %}" class="bike-card">
+          <img src="/media/moto/SUZUKI.jpeg" alt="Suzuki"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div style="display:none;font-size:2.5rem;margin-bottom:6px">🏍️</div>
+          <span>Suzuki</span>
+        </a>
+      </div>
+      <div class="col-4 col-sm-3 col-md-2">
+        <a href="{% url 'brand_detail' 'tvs' %}" class="bike-card">
+          <img src="/media/moto/TVS.png" alt="TVS"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div style="display:none;font-size:2.5rem;margin-bottom:6px">🏍️</div>
+          <span>TVS</span>
+        </a>
+      </div>
+      <div class="col-4 col-sm-3 col-md-2">
+        <a href="{% url 'brand_detail' 'yamaha' %}" class="bike-card">
+          <img src="/media/moto/YAMAHA.png" alt="Yamaha"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div style="display:none;font-size:2.5rem;margin-bottom:6px">🏍️</div>
+          <span>Yamaha</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TOP CATEGORIES ────────────────────────────────────────────────────── -->
+  <section style="margin-bottom:48px">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h2 class="sec-title">Top Categories</h2>
+      <a href="{% url 'product_list' %}" class="view-all-link">View All</a>
+    </div>
+    <div class="section-divider"></div>
+    <div class="row g-3">
+      <div class="col-6 col-sm-4 col-md-2">
+        <a href="{% url 'product_list' %}?q=Accessories" class="cat-card">
+          <div class="cat-img-box">
+            <img src="/media/moto/Accessories.webp" alt="Accessories"
+                 onerror="this.parentElement.innerHTML='🔧'">
+          </div>
+          <span>Accessories</span>
+        </a>
+      </div>
+      <div class="col-6 col-sm-4 col-md-2">
+        <a href="{% url 'category' 'brakes' %}" class="cat-card">
+          <div class="cat-img-box">
+            <img src="/media/moto/Brakes.webp" alt="Brakes"
+                 onerror="this.parentElement.innerHTML='🛑'">
+          </div>
+          <span>Brakes</span>
+        </a>
+      </div>
+      <div class="col-6 col-sm-4 col-md-2">
+        <a href="{% url 'category' 'helmets' %}" class="cat-card">
+          <div class="cat-img-box">
+            <img src="/media/moto/Helmets.png" alt="Helmets"
+                 onerror="this.parentElement.innerHTML='🪖'">
+          </div>
+          <span>Helmets</span>
+        </a>
+      </div>
+      <div class="col-6 col-sm-4 col-md-2">
+        <a href="{% url 'category' 'light' %}" class="cat-card">
+          <div class="cat-img-box">
+            <img src="/media/moto/Lights.jpg" alt="Lights"
+                 onerror="this.parentElement.innerHTML='💡'">
+          </div>
+          <span>Lights</span>
+        </a>
+      </div>
+      <div class="col-6 col-sm-4 col-md-2">
+        <a href="{% url 'category' 'riding-gears' %}" class="cat-card">
+          <div class="cat-img-box">
+            <img src="/media/moto/ridingjacket.jpeg" alt="Riding Gears"
+                 onerror="this.parentElement.innerHTML='🦺'">
+          </div>
+          <span>Riding Gears</span>
+        </a>
+      </div>
+      <div class="col-6 col-sm-4 col-md-2">
+        <a href="{% url 'category' 'tires-wheels' %}" class="cat-card">
+          <div class="cat-img-box">
+            <img src="/media/moto/tire&wheels.webp" alt="Tires & Wheels"
+                 onerror="this.parentElement.innerHTML='🏎️'">
+          </div>
+          <span>Tires &amp; Wheels</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TOP RATED (Scrollable with arrows) ────────────────────────────────── -->
+  <section style="margin-bottom:48px">
+    <div class="d-flex justify-content-between align-items-center mb-1">
+      <div>
+        <h2 class="sec-title">Top Rated</h2>
+        <div style="font-size:12px;color:#aaa;margin-top:4px" class="d-flex flex-wrap gap-2">
+          <a href="{% url 'product_list' %}"
+             style="color:#888;text-decoration:none;padding:2px 10px;
+                    border:1px solid #ddd;border-radius:20px;font-size:12px">All</a>
+          {% for cat in categories|slice:":5" %}
+          <a href="{% url 'category' cat.slug %}"
+             style="color:#888;text-decoration:none;padding:2px 10px;
+                    border:1px solid #ddd;border-radius:20px;font-size:12px;
+                    transition:all 0.2s"
+             onmouseover="this.style.color='var(--red)';this.style.borderColor='var(--red)'"
+             onmouseout="this.style.color='#888';this.style.borderColor='#ddd'">
+            {{ cat.name }}
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+      <a href="{% url 'product_list' %}" class="view-all-link">View All</a>
+    </div>
+    <div class="section-divider"></div>
+
+    <div class="scroll-section" style="padding:0 20px">
+      <button class="scroll-btn left" onclick="scrollSection('topRated',-1)">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+      <div class="h-scroll" id="topRated">
+        {% for product in products %}
+        <div class="prod-card flex-shrink-0" style="width:200px">
+          <div style="position:relative">
+            {% if product.image %}
+              <img src="{{ product.image.url }}" alt="{{ product.name }}"
+                   style="height:170px;object-fit:cover;width:100%">
+            {% else %}
+              <div class="prod-img-placeholder" style="height:170px">
+                <i class="bi bi-gear"></i>
+              </div>
+            {% endif %}
+            {% if product.stock <= 5 and product.stock > 0 %}
+              <span class="badge-discount">Low Stock</span>
+            {% endif %}
+            {% if user.is_authenticated %}
+            <a href="{% url 'add_to_cart' product.id %}"
+               class="quick-add-overlay"
+               onclick="showToast('Added to cart!','🛒')">
+              <i class="bi bi-cart-plus me-1"></i> Add to Cart
+            </a>
+            {% endif %}
+          </div>
+          <div class="prod-body">
+            <a href="{% url 'product_detail' product.slug %}" class="prod-name">
+              {{ product.name }}
+            </a>
+            <div style="font-size:11px;color:#f59e0b;margin-bottom:6px">
+              {% with cnt=product.reviews.count %}
+              {% if cnt > 0 %}★★★★★ <span style="color:#aaa">({{ cnt }})</span>
+              {% else %}<span style="color:#ccc">No reviews yet</span>{% endif %}
+              {% endwith %}
+            </div>
+            <div class="d-flex align-items-center justify-content-between">
+              <span class="prod-price">Rs. {{ product.price }}</span>
+              <a href="{% url 'product_detail' product.slug %}"
+                 style="font-size:11px;color:#888;text-decoration:none">
+                Details →
+              </a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <button class="scroll-btn right" onclick="scrollSection('topRated',1)">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- ── PROMO BANNER ──────────────────────────────────────────────────────── -->
+  <section style="margin-bottom:48px">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="rounded p-4 d-flex align-items-center gap-4"
+             style="background:#fff5f5;border:1px solid #ffd5d5;cursor:pointer"
+             onclick="window.location='{% url 'product_list' %}'">
+          <div style="font-size:3.5rem">🪖</div>
+          <div>
+            <div class="fw-bold" style="font-size:1rem;margin-bottom:4px">
+              Riding Gear Sale
+            </div>
+            <p class="text-muted mb-2" style="font-size:13px">
+              Premium helmets & jackets at best prices
+            </p>
+            <span style="color:var(--red);font-size:13px;font-weight:700">
+              Shop Now →
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="rounded p-4 d-flex align-items-center gap-4"
+             style="background:#f0fff4;border:1px solid #c3e6cb;cursor:pointer"
+             onclick="window.location='{% url 'product_list' %}'">
+          <div style="font-size:3.5rem">⚙️</div>
+          <div>
+            <div class="fw-bold" style="font-size:1rem;margin-bottom:4px">
+              Performance Parts
+            </div>
+            <p class="text-muted mb-2" style="font-size:13px">
+              Boost performance with genuine spare parts
+            </p>
+            <span style="color:#198754;font-size:13px;font-weight:700">
+              Explore →
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RECENT PRODUCTS (Scrollable with arrows) ───────────────────────────── -->
+  <section style="margin-bottom:48px">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h2 class="sec-title">Recent Products</h2>
+      <a href="{% url 'product_list' %}" class="view-all-link">View All</a>
+    </div>
+    <div class="section-divider"></div>
+
+    <div class="scroll-section" style="padding:0 20px">
+      <button class="scroll-btn left" onclick="scrollSection('recentProd',-1)">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+      <div class="h-scroll" id="recentProd">
+        {% for product in new_arrivals %}
+        <div class="prod-card flex-shrink-0" style="width:200px">
+          <div style="position:relative">
+            {% if product.image %}
+              <img src="{{ product.image.url }}" alt="{{ product.name }}"
+                   style="height:170px;object-fit:cover;width:100%">
+            {% else %}
+              <div class="prod-img-placeholder" style="height:170px">
+                <i class="bi bi-gear"></i>
+              </div>
+            {% endif %}
+            <span class="badge-new">New</span>
+            {% if user.is_authenticated %}
+            <a href="{% url 'add_to_cart' product.id %}"
+               class="quick-add-overlay"
+               onclick="showToast('Added to cart!','🛒')">
+              <i class="bi bi-cart-plus me-1"></i> Add to Cart
+            </a>
+            {% endif %}
+          </div>
+          <div class="prod-body">
+            <a href="{% url 'product_detail' product.slug %}" class="prod-name">
+              {{ product.name }}
+            </a>
+            <div class="d-flex align-items-center justify-content-between mt-1">
+              <span class="prod-price">Rs. {{ product.price }}</span>
+              <a href="{% url 'product_detail' product.slug %}"
+                 style="font-size:11px;color:#888;text-decoration:none">
+                Details →
+              </a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <button class="scroll-btn right" onclick="scrollSection('recentProd',1)">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- ── BEST SELLING (Grid) ───────────────────────────────────────────────── -->
+  <section style="margin-bottom:48px">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h2 class="sec-title">Best Selling</h2>
+      <a href="{% url 'product_list' %}" class="view-all-link">View All</a>
+    </div>
+    <div class="section-divider"></div>
+
+    <div class="row g-3">
+      {% for product in products %}
+      <div class="col-6 col-md-3">
+        <div class="prod-card h-100">
+          <div style="position:relative">
+            {% if product.image %}
+              <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+              <div class="prod-img-placeholder"><i class="bi bi-gear"></i></div>
+            {% endif %}
+            {% if forloop.counter == 3 %}
+              <span class="badge-discount">-25%</span>
+            {% elif forloop.counter == 4 %}
+              <span class="badge-discount">-20%</span>
+            {% elif forloop.counter == 6 %}
+              <span class="badge-discount">-17%</span>
+            {% elif forloop.counter == 8 %}
+              <span class="badge-discount">-23%</span>
+            {% endif %}
+            {% if user.is_authenticated %}
+            <a href="{% url 'add_to_cart' product.id %}"
+               class="quick-add-overlay"
+               onclick="showToast('Added to cart!','🛒')">
+              <i class="bi bi-cart-plus me-1"></i> Add to Cart
+            </a>
+            {% endif %}
+          </div>
+          <div class="prod-body">
+            <a href="{% url 'product_detail' product.slug %}" class="prod-name">
+              {{ product.name }}
+            </a>
+            <div style="font-size:11px;color:#f59e0b;margin-bottom:6px">
+              {% with cnt=product.reviews.count %}
+              {% if cnt > 0 %}★★★★★ <span style="color:#aaa">({{ cnt }})</span>{% endif %}
+              {% endwith %}
+            </div>
+            <div class="d-flex align-items-center justify-content-between">
+              <span class="prod-price">Rs. {{ product.price }}</span>
+              {% if product.stock <= 5 %}
+              <span style="font-size:10px;color:var(--red);font-weight:700">
+                Only {{ product.stock }} left!
+              </span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ── WHY CHOOSE US ─────────────────────────────────────────────────────── -->
+  <section style="margin-bottom:48px;background:#f9f9f9;
+                  border-radius:8px;padding:32px;border:1px solid var(--border)">
+    <h2 class="sec-title mb-2 text-center">Why Choose MotoZone?</h2>
+    <div class="section-divider mx-auto"></div>
+    <div class="row g-4 text-center">
+      <div class="col-6 col-md-3">
+        <div style="font-size:2.5rem;margin-bottom:10px">🏆</div>
+        <div class="fw-bold" style="font-size:14px">100% Genuine</div>
+        <p class="text-muted" style="font-size:12px;margin-top:4px">
+          Sourced directly from authorized distributors
+        </p>
+      </div>
+      <div class="col-6 col-md-3">
+        <div style="font-size:2.5rem;margin-bottom:10px">🚚</div>
+        <div class="fw-bold" style="font-size:14px">Fast Delivery</div>
+        <p class="text-muted" style="font-size:12px;margin-top:4px">
+          Delivery across Nepal in 3-5 business days
+        </p>
+      </div>
+      <div class="col-6 col-md-3">
+        <div style="font-size:2.5rem;margin-bottom:10px">💳</div>
+        <div class="fw-bold" style="font-size:14px">Secure Payment</div>
+        <p class="text-muted" style="font-size:12px;margin-top:4px">
+          Khalti, eSewa, Bank Transfer & COD
+        </p>
+      </div>
+      <div class="col-6 col-md-3">
+        <div style="font-size:2.5rem;margin-bottom:10px">🔄</div>
+        <div class="fw-bold" style="font-size:14px">Easy Returns</div>
+        <p class="text-muted" style="font-size:12px;margin-top:4px">
+          7-day hassle-free return policy
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ───────────────────────────────────────────────────────────────── -->
+  <section id="faq" style="margin-bottom:48px">
+    <h2 class="sec-title mb-2">Frequently Asked Questions</h2>
+    <div class="section-divider"></div>
+    <div class="accordion" id="faqAcc">
+      {% for faq in faqs %}
+      <div class="accordion-item border-0 mb-2"
+           style="border-bottom:1px solid #eee !important;border-radius:0 !important">
+        <h2 class="accordion-header">
+          <button class="accordion-button {% if not forloop.first %}collapsed{% endif %} fw-bold"
+                  style="font-size:14px;background:transparent"
+                  type="button" data-bs-toggle="collapse"
+                  data-bs-target="#faq{{ forloop.counter }}">
+            {{ faq.q }}
+          </button>
+        </h2>
+        <div id="faq{{ forloop.counter }}"
+             class="accordion-collapse collapse {% if forloop.first %}show{% endif %}"
+             data-bs-parent="#faqAcc">
+          <div class="accordion-body text-muted" style="font-size:13px">
+            {{ faq.a }}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // ── SCROLL SECTION FUNCTION ──────────────────────────────────────────────
+  function scrollSection(id, dir) {
+    const el = document.getElementById(id);
+    el.scrollBy({ left: dir * 600, behavior: 'smooth' });
+  }
+
+  // ── SHOW/HIDE SCROLL BUTTONS ─────────────────────────────────────────────
+  document.querySelectorAll('.scroll-section').forEach(section => {
+    const scroll = section.querySelector('.h-scroll');
+    const leftBtn  = section.querySelector('.scroll-btn.left');
+    const rightBtn = section.querySelector('.scroll-btn.right');
+
+    function updateButtons() {
+      if (!leftBtn || !rightBtn) return;
+      leftBtn.style.opacity  = scroll.scrollLeft > 0 ? '1' : '0.3';
+      rightBtn.style.opacity =
+        scroll.scrollLeft < scroll.scrollWidth - scroll.clientWidth - 5 ? '1' : '0.3';
+    }
+    scroll.addEventListener('scroll', updateButtons);
+    updateButtons();
+  });
+</script>
+{% endblock %}

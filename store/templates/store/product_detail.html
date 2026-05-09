@@ -1,0 +1,262 @@
+{% extends 'store/base.html' %}
+{% block title %}{{ product.name }} — MotoZone{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+    <li class="breadcrumb-item"><a href="{% url 'product_list' %}">Products</a></li>
+    <li class="breadcrumb-item active">{{ product.name }}</li>
+  </ol>
+</nav>
+
+<!-- Product Info -->
+<div class="row mb-5">
+  <div class="col-md-5">
+    {% if product.image %}
+      <img src="{{ product.image.url }}" class="img-fluid rounded shadow" alt="{{ product.name }}">
+    {% else %}
+      <div class="bg-secondary rounded d-flex align-items-center justify-content-center"
+           style="height:300px">
+        <i class="bi bi-gear fs-1 text-white"></i>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="col-md-7">
+    <small class="text-muted text-uppercase fw-bold">{{ product.category.name }}</small>
+    <h2 class="fw-bold mt-1">{{ product.name }}</h2>
+
+    <!-- Average Rating Display -->
+    {% with reviews=product.reviews.all %}
+    {% if reviews %}
+      {% with total=reviews|length %}
+        <div class="d-flex align-items-center gap-2 mb-2">
+          {% with avg=product.reviews.all %}
+          <div class="text-warning fs-5">
+            {% for i in "12345" %}
+              <i class="bi bi-star-fill"></i>
+            {% endfor %}
+          </div>
+          {% endwith %}
+          <span class="text-muted small">({{ total }} review{{ total|pluralize }})</span>
+        </div>
+      {% endwith %}
+    {% else %}
+      <p class="text-muted small mb-2">No reviews yet — be the first!</p>
+    {% endif %}
+    {% endwith %}
+
+    <h3 class="text-warning fw-bold">Rs. {{ product.price }}</h3>
+
+    {% if product.stock > 5 %}
+      <span class="badge bg-success mb-3">
+        <i class="bi bi-check-circle"></i> In Stock ({{ product.stock }} available)
+      </span>
+    {% elif product.stock > 0 %}
+      <span class="badge bg-danger mb-3">
+        <i class="bi bi-exclamation-circle"></i> Only {{ product.stock }} left!
+      </span>
+    {% else %}
+      <span class="badge bg-secondary mb-3">Out of Stock</span>
+    {% endif %}
+
+    <p class="text-muted mt-2">{{ product.description }}</p>
+
+    {% if user.is_authenticated %}
+      {% if product.stock > 0 %}
+        <a href="{% url 'add_to_cart' product.id %}" class="btn btn-warning btn-lg me-2">
+          <i class="bi bi-cart-plus"></i> Add to Cart
+        </a>
+      {% else %}
+        <button class="btn btn-secondary btn-lg" disabled>Out of Stock</button>
+      {% endif %}
+    {% else %}
+      <a href="{% url 'login' %}" class="btn btn-warning btn-lg">
+        <i class="bi bi-box-arrow-in-right"></i> Login to Buy
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Related Products -->
+{% if related %}
+<hr class="my-4">
+<h5 class="fw-bold mb-3">Related Products</h5>
+<div class="row g-3 mb-5">
+  {% for p in related %}
+  <div class="col-6 col-md-3">
+    <div class="card h-100 product-card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="fw-bold">{{ p.name }}</h6>
+        <p class="text-warning fw-bold">Rs. {{ p.price }}</p>
+        <a href="{% url 'product_detail' p.slug %}"
+           class="btn btn-sm btn-outline-dark w-100">View</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<hr class="my-4">
+
+<!-- ── REVIEWS SECTION ──────────────────────────────────────────────────── -->
+<div class="row">
+
+  <!-- All Reviews List -->
+  <div class="col-md-7">
+    <h5 class="fw-bold mb-3">
+      <i class="bi bi-chat-square-text text-warning"></i>
+      Customer Reviews
+      <span class="badge bg-secondary">{{ product.reviews.count }}</span>
+    </h5>
+
+    {% for review in product.reviews.all %}
+    <div class="card border-0 shadow-sm mb-3">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <!-- Star Rating -->
+            <div class="text-warning mb-1">
+              {% for i in "12345" %}
+                {% if forloop.counter <= review.rating %}
+                  <i class="bi bi-star-fill"></i>
+                {% else %}
+                  <i class="bi bi-star"></i>
+                {% endif %}
+              {% endfor %}
+              <span class="ms-1 text-dark fw-bold">{{ review.rating }}/5</span>
+            </div>
+            <h6 class="fw-bold mb-1">{{ review.title }}</h6>
+            <p class="text-muted mb-2">{{ review.body }}</p>
+            <small class="text-muted">
+              <i class="bi bi-person-circle"></i> {{ review.user.username }}
+              &nbsp;·&nbsp;
+              <i class="bi bi-calendar3"></i> {{ review.created_at|date:"d M Y" }}
+            </small>
+          </div>
+          <!-- Delete own review -->
+          {% if user == review.user %}
+          <a href="{% url 'delete_review' review.id %}"
+             class="btn btn-sm btn-outline-danger ms-2"
+             onclick="return confirm('Delete your review?')">
+            <i class="bi bi-trash"></i>
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="alert alert-light border text-center py-4">
+      <i class="bi bi-chat-square fs-2 text-muted"></i>
+      <p class="mt-2 text-muted mb-0">No reviews yet. Purchase this product to leave one!</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Write a Review Form -->
+  <div class="col-md-5">
+    <div class="card border-0 shadow-sm sticky-top" style="top:80px">
+      <div class="card-header bg-dark text-white fw-bold">
+        <i class="bi bi-pencil-square text-warning"></i> Write a Review
+      </div>
+      <div class="card-body">
+        {% if not user.is_authenticated %}
+          <div class="text-center py-3">
+            <i class="bi bi-lock fs-2 text-muted"></i>
+            <p class="mt-2 text-muted">Please
+              <a href="{% url 'login' %}">login</a> to leave a review.
+            </p>
+          </div>
+
+        {% elif user_reviewed %}
+          <div class="text-center py-3">
+            <i class="bi bi-check-circle-fill fs-2 text-success"></i>
+            <p class="mt-2 text-muted">You have already reviewed this product.</p>
+          </div>
+
+        {% elif not user_purchased %}
+          <div class="text-center py-3">
+            <i class="bi bi-bag-x fs-2 text-muted"></i>
+            <p class="mt-2 text-muted">
+              You can only review products you have <strong>purchased</strong>.
+            </p>
+            <a href="{% url 'product_list' %}" class="btn btn-sm btn-warning">
+              Shop Now
+            </a>
+          </div>
+
+        {% else %}
+          <form method="post" action="{% url 'add_review' product.slug %}">
+            {% csrf_token %}
+
+            <!-- Star Rating Picker -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Your Rating</label>
+              <div class="d-flex gap-2 fs-4" id="starPicker">
+                {% for i in "12345" %}
+                <i class="bi bi-star star-btn text-warning"
+                   data-value="{{ forloop.counter }}"
+                   style="cursor:pointer"></i>
+                {% endfor %}
+              </div>
+              <input type="hidden" name="rating" id="ratingInput" value="5">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold">Review Title</label>
+              <input type="text" name="title" class="form-control"
+                     placeholder="e.g. Great quality brake pads!" required maxlength="200">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold">Your Review</label>
+              <textarea name="body" class="form-control" rows="4"
+                        placeholder="Share your experience with this product..."
+                        required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-warning w-100 fw-bold">
+              <i class="bi bi-send"></i> Submit Review
+            </button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Interactive star picker
+  const stars    = document.querySelectorAll('.star-btn');
+  const input    = document.getElementById('ratingInput');
+
+  if (stars.length) {
+    // Default: highlight all 5
+    highlightStars(5);
+
+    stars.forEach(star => {
+      star.addEventListener('mouseover', () => highlightStars(star.dataset.value));
+      star.addEventListener('mouseout',  () => highlightStars(input.value));
+      star.addEventListener('click', () => {
+        input.value = star.dataset.value;
+        highlightStars(star.dataset.value);
+      });
+    });
+
+    function highlightStars(val) {
+      stars.forEach(s => {
+        if (parseInt(s.dataset.value) <= parseInt(val)) {
+          s.classList.replace('bi-star', 'bi-star-fill');
+        } else {
+          s.classList.replace('bi-star-fill', 'bi-star');
+        }
+      });
+    }
+  }
+</script>
+{% endblock %}

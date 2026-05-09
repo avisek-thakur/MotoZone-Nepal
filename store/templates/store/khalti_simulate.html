@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pay with Khalti</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f0e6ff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .khalti-card {
+      background: white;
+      border-radius: 16px;
+      width: 380px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(92,45,145,0.2);
+    }
+    .khalti-header {
+      background: linear-gradient(135deg, #5C2D91, #7B3DB5);
+      padding: 24px;
+      color: white;
+      text-align: center;
+    }
+    .khalti-logo {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .khalti-logo span { color: #FFC107; }
+    .order-badge {
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 13px;
+      display: inline-block;
+      margin-top: 8px;
+    }
+    .amount-display {
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+      text-align: center;
+    }
+    .amount-display .label {
+      font-size: 12px;
+      opacity: 0.8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .amount-display .amount {
+      font-size: 28px;
+      font-weight: 800;
+      color: #FFC107;
+    }
+    .khalti-body { padding: 24px; }
+    .step-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #5C2D91;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+    .form-control {
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 15px;
+      transition: border-color 0.2s;
+    }
+    .form-control:focus {
+      border-color: #5C2D91;
+      box-shadow: 0 0 0 3px rgba(92,45,145,0.1);
+    }
+    .btn-khalti {
+      background: linear-gradient(135deg, #5C2D91, #7B3DB5);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      width: 100%;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      margin-top: 8px;
+    }
+    .btn-khalti:hover { opacity: 0.9; }
+    .btn-khalti:disabled { opacity: 0.6; cursor: not-allowed; }
+    .test-hint {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+      font-size: 12px;
+    }
+    .test-hint strong { color: #5C2D91; }
+    .otp-inputs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .otp-box {
+      width: 48px;
+      height: 56px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      color: #5C2D91;
+    }
+    .otp-box:focus {
+      border-color: #5C2D91;
+      box-shadow: 0 0 0 3px rgba(92,45,145,0.1);
+      outline: none;
+    }
+    .divider {
+      text-align: center;
+      color: #adb5bd;
+      font-size: 12px;
+      margin: 16px 0;
+      position: relative;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 42%;
+      height: 1px;
+      background: #dee2e6;
+    }
+    .divider::before { left: 0; }
+    .divider::after { right: 0; }
+    .back-link {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 13px;
+      color: #6c757d;
+    }
+    .back-link a { color: #5C2D91; text-decoration: none; font-weight: 600; }
+    .step { display: none; }
+    .step.active { display: block; }
+    .progress-bar-custom {
+      height: 4px;
+      background: #e9ecef;
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #5C2D91, #FFC107);
+      border-radius: 2px;
+      transition: width 0.4s ease;
+    }
+    .success-icon {
+      font-size: 64px;
+      margin-bottom: 16px;
+    }
+    .loading-dots span {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: white;
+      border-radius: 50%;
+      margin: 0 3px;
+      animation: bounce 1s infinite;
+    }
+    .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .error-msg {
+      color: #dc3545;
+      font-size: 13px;
+      margin-top: 6px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="khalti-card">
+  <!-- Header -->
+  <div class="khalti-header">
+    <div class="khalti-logo">khal<span>ti</span></div>
+    <div style="font-size:12px;opacity:0.8">Secure Digital Payment</div>
+    <div class="order-badge">MotoZone • Order #{{ order.id }}</div>
+    <div class="amount-display">
+      <div class="label">Total Amount</div>
+      <div class="amount">Rs. {{ order.total_price }}</div>
+      <div style="font-size:11px;opacity:0.7;margin-top:4px">
+        {{ order.items.count }} item{{ order.items.count|pluralize }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="khalti-body">
+
+    <!-- Test Hint -->
+    <div class="test-hint">
+      🧪 <strong>Test Mode</strong> — Use any Nepali number (98XXXXXXXX),
+      MPIN: <strong>1111</strong>, OTP: <strong>123456</strong>
+    </div>
+
+    <!-- STEP 1: Mobile + MPIN -->
+    <div class="step active" id="step1">
+      <div class="progress-bar-custom">
+        <div class="progress-fill" style="width:33%"></div>
+      </div>
+      <div class="step-label">Step 1 of 2 — Enter Credentials</div>
+
+      <div class="mb-3">
+        <label class="form-label fw-bold" style="font-size:13px">
+          Khalti Mobile Number
+        </label>
+        <input type="tel" id="mobileInput" class="form-control"
+               placeholder="98XXXXXXXX" maxlength="10">
+        <div class="error-msg" id="mobileError">
+          Enter a valid 10-digit Nepali number
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-bold" style="font-size:13px">
+          Khalti MPIN
+        </label>
+        <input type="password" id="mpinInput" class="form-control"
+               placeholder="Enter your MPIN" maxlength="6">
+        <div class="error-msg" id="mpinError">
+          MPIN must be at least 4 digits
+        </div>
+      </div>
+
+      <button class="btn-khalti" onclick="goToStep2()">
+        Continue →
+      </button>
+
+      <div class="back-link">
+        <a href="{% url 'my_orders' %}">← Cancel & go back</a>
+      </div>
+    </div>
+
+    <!-- STEP 2: OTP -->
+    <div class="step" id="step2">
+      <div class="progress-bar-custom">
+        <div class="progress-fill" style="width:66%"></div>
+      </div>
+      <div class="step-label">Step 2 of 2 — OTP Verification</div>
+
+      <p style="font-size:13px;color:#6c757d;margin-bottom:16px">
+        A 6-digit OTP has been sent to
+        <strong id="mobileDisplay"></strong>
+      </p>
+
+      <div class="otp-inputs">
+        <input type="text" class="otp-box" maxlength="1" id="otp1">
+        <input type="text" class="otp-box" maxlength="1" id="otp2">
+        <input type="text" class="otp-box" maxlength="1" id="otp3">
+        <input type="text" class="otp-box" maxlength="1" id="otp4">
+        <input type="text" class="otp-box" maxlength="1" id="otp5">
+        <input type="text" class="otp-box" maxlength="1" id="otp6">
+      </div>
+      <div class="error-msg text-center" id="otpError"
+           style="display:none;text-align:center">
+        Enter the 6-digit OTP
+      </div>
+
+      <form method="post" action="{% url 'khalti_simulate' order.id %}"
+            id="paymentForm">
+        {% csrf_token %}
+        <input type="hidden" name="mobile" id="mobileHidden">
+        <input type="hidden" name="mpin"   id="mpinHidden">
+        <input type="hidden" name="otp"    id="otpHidden">
+
+        <button type="button" class="btn-khalti" id="payBtn"
+                onclick="submitPayment()">
+          Pay Rs. {{ order.total_price }}
+        </button>
+      </form>
+
+      <div class="back-link">
+        <a href="#" onclick="goBack()">← Back</a>
+        &nbsp;·&nbsp;
+        <a href="#" onclick="resendOTP()">Resend OTP</a>
+      </div>
+    </div>
+
+    <!-- STEP 3: Processing -->
+    <div class="step" id="step3">
+      <div class="progress-bar-custom">
+        <div class="progress-fill" style="width:100%"></div>
+      </div>
+      <div style="text-align:center;padding:20px 0">
+        <div style="font-size:48px;margin-bottom:16px">⏳</div>
+        <div class="fw-bold" style="color:#5C2D91;font-size:18px">
+          Processing Payment...
+        </div>
+        <div class="loading-dots mt-3">
+          <span></span><span></span><span></span>
+        </div>
+        <p style="color:#6c757d;font-size:13px;margin-top:16px">
+          Please do not close this window
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Auto-focus OTP boxes
+  document.querySelectorAll('.otp-box').forEach((box, idx, boxes) => {
+    box.addEventListener('input', () => {
+      if (box.value && idx < boxes.length - 1) boxes[idx+1].focus();
+    });
+    box.addEventListener('keydown', e => {
+      if (e.key === 'Backspace' && !box.value && idx > 0) boxes[idx-1].focus();
+    });
+  });
+
+  function goToStep2() {
+    const mobile = document.getElementById('mobileInput').value.trim();
+    const mpin   = document.getElementById('mpinInput').value.trim();
+    let valid    = true;
+
+    document.getElementById('mobileError').style.display = 'none';
+    document.getElementById('mpinError').style.display   = 'none';
+
+    if (mobile.length !== 10 || !mobile.startsWith('9')) {
+      document.getElementById('mobileError').style.display = 'block';
+      valid = false;
+    }
+    if (mpin.length < 4) {
+      document.getElementById('mpinError').style.display = 'block';
+      valid = false;
+    }
+    if (!valid) return;
+
+    document.getElementById('mobileDisplay').textContent = mobile;
+    document.getElementById('step1').classList.remove('active');
+    document.getElementById('step2').classList.add('active');
+    document.getElementById('otp1').focus();
+  }
+
+  function goBack() {
+    document.getElementById('step2').classList.remove('active');
+    document.getElementById('step1').classList.add('active');
+  }
+
+  function resendOTP() {
+    document.querySelectorAll('.otp-box').forEach(b => b.value = '');
+    document.getElementById('otp1').focus();
+    alert('OTP resent! (Test OTP: 123456)');
+  }
+
+  function submitPayment() {
+    const otp = ['otp1','otp2','otp3','otp4','otp5','otp6']
+      .map(id => document.getElementById(id).value).join('');
+
+    if (otp.length !== 6) {
+      document.getElementById('otpError').style.display = 'block';
+      return;
+    }
+    document.getElementById('otpError').style.display = 'none';
+
+    // Fill hidden fields
+    document.getElementById('mobileHidden').value =
+      document.getElementById('mobileInput').value;
+    document.getElementById('mpinHidden').value =
+      document.getElementById('mpinInput').value;
+    document.getElementById('otpHidden').value = otp;
+
+    // Show processing screen
+    document.getElementById('step2').classList.remove('active');
+    document.getElementById('step3').classList.add('active');
+
+    // Submit after 2 seconds (simulates processing)
+    setTimeout(() => {
+      document.getElementById('paymentForm').submit();
+    }, 2000);
+  }
+</script>
+
+</body>
+</html>
